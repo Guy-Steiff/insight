@@ -18,7 +18,7 @@ export default function HomePage() {
           </p>
         </header>
 
-        <InstantDiagnosticUpload />
+        <InstantDiagnosticUpload showDonations={process.env.NODE_ENV === "production"} />
         <footer className="mt-8 text-sm text-gray-500">
           <a href="/license/" className="hover:text-gray-300">MIT License</a>
         </footer>

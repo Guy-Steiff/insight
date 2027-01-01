@@ -8,15 +8,17 @@ import { parseFile } from '@/app/lib/fileParser';
 import { uploadFile, type UploadMeta } from '@/app/lib/uploadFile';
 import { runInsightEngine, type InsightResult } from '@/app/lib/insightEngine';
 import { saveAnalysisSession, loadAnalysisSession, clearAnalysisSession } from '@/app/lib/useAnalysisSession';
+import DonationLinks from './DonationLinks';
 
 interface InstantDiagnosticUploadProps {
   initialFile?: File | null;
   onAnalysisDone?: () => void;
+  showDonations?: boolean;
 }
 
 const MAX_FILE_SIZE_MB = 20;
 
-export default function InstantDiagnosticUpload({ initialFile = null, onAnalysisDone }: InstantDiagnosticUploadProps) {
+export default function InstantDiagnosticUpload({ initialFile = null, onAnalysisDone, showDonations = false }: InstantDiagnosticUploadProps) {
   const [file, setFile] = useState<File | null>(null);
   const [parsing, setParsing] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -834,9 +836,12 @@ export default function InstantDiagnosticUpload({ initialFile = null, onAnalysis
             {/* Variability Chart */}
             {selectedY && selectedXList.length > 0 && statistics && (
               <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-                <h3 className="text-xl font-semibold text-indigo-400 mb-4">
-                  Interactive Distribution Analysis
-                </h3>
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                  <h3 className="text-xl font-semibold text-indigo-400">
+                    Interactive Distribution Analysis
+                  </h3>
+                  {showDonations && <DonationLinks />}
+                </div>
                 <LiveVariabilityChart
                   data={plottableData}
                   yVariable={selectedY}

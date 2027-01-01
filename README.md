@@ -53,7 +53,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). To run a production build:
+Open [http://localhost:3000](http://localhost:3000). The development server is
+the debug version and does not show donation controls. To run a production
+build, which includes the donation controls:
 
 ```bash
 npm run build
@@ -192,7 +194,7 @@ between browser and CLI.
 
 | Route | Data | Views |
 | --- | --- | --- |
-| `/` | CSV or XLSX upload, up to 20 MiB | Interactive distribution chart, insight rankings, and narrative report |
+| `/` | CSV or XLSX upload, up to 20 MiB | Chart, insights, report, and optional donation links in production |
 | `/pvcjs` | CSV upload | Distribution chart, scatter plots, Pearson heatmap, and structure feedback |
 | `/demo` | Generated sample data | Distribution chart, scatter plots, Pearson heatmap, and structure feedback |
 | `/license` | — | MIT license |
@@ -464,6 +466,7 @@ quantization props. See its props interface for the current defaults.
 │   ├── pvcjs/page.tsx              # Legacy CSV-only exploration page
 │   ├── components/
 │   │   ├── InstantDiagnosticUpload.tsx
+│   │   ├── DonationLinks.tsx       # Release-only donation controls
 │   │   ├── PVCJSLiveEngine.tsx
 │   │   └── pvcjs/
 │   │       ├── CorrelationHeatmap.tsx
@@ -480,11 +483,13 @@ quantization props. See its props interface for the current defaults.
 │       ├── uploadFile.ts           # Local file metadata and object URL
 │       └── useAnalysisSession.ts   # Session storage helpers
 ├── tests/
+│   ├── build-modes.test.mjs        # Development and production mode checks
 │   ├── chart-cli-command.test.mjs  # Chart controls and command tests
 │   └── insight-cli.test.mjs        # CLI plotting regression tests
 ├── .gitignore
 ├── LICENSE                         # MIT license
 ├── insight_cli.mjs                 # Plotting command-line entry point
+├── public/                         # Donation icons
 ├── next.config.ts
 ├── package.json
 ├── package-lock.json
