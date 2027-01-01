@@ -1,0 +1,46 @@
+# Dependencies and build output
+node_modules/
+/.next/
+/out/
+/build/
+/dist/
+/coverage/
+.cache/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local configuration and credentials
+.env*
+*.env
+*.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+
+# Local datasets and default chart exports
+*.csv
+*.xls
+*.xlsx
+/output.svg
+/output.png
+/chart.svg
+/chart.png
+/insight-chart.svg
+/insight-chart.png
+/insight-cli-chart.svg
+/insight-cli-chart.png
+
+# Logs, editor files, and OS metadata
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.backup-*
+.next/

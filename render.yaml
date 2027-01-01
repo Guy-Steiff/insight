@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: insight
+    runtime: static
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: INSIGHT_STATIC_EXPORT
+        value: "1"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    routes:
+      - type: rewrite
+        source: /license
+        destination: /license/index.html
+      - type: rewrite
+        source: /license/
+        destination: /license/index.html
+      - type: rewrite
+        source: /demo
+        destination: /demo/index.html
+      - type: rewrite
+        source: /demo/
+        destination: /demo/index.html
+      - type: rewrite
+        source: /pvcjs
+        destination: /pvcjs/index.html
+      - type: rewrite
+        source: /pvcjs/
+        destination: /pvcjs/index.html
